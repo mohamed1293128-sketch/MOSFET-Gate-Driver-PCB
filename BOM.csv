@@ -1,0 +1,20 @@
+Reference,Quantity,Component,Value / Part,Notes
+Q1,1,N-channel MOSFET,IRFZ44N,
+U1,1,Optocoupler gate driver,TLP250,
+D1,1,Signal diode,1N4148W,
+D2,1,Indicator LED,LED,Color and exact part number not specified in schematic
+D3,1,TVS protection diode,TVS,Exact part number and rating not specified in schematic
+D4,1,Indicator LED,LED,Color and exact part number not specified in schematic
+D5,1,Zener diode,MM1Z15,
+D6,1,Schottky diode,SS56,
+R1,1,Resistor,390 ohm,
+R2,1,Resistor,22 ohm,
+R3,1,Resistor,10 kohm,
+R4,1,Resistor,1 kohm,
+R5,1,Resistor,2.2 kohm,
+C1,1,Decoupling capacitor,100 nF,
+C2,1,Decoupling capacitor,10 uF,
+J1,1,3-pin connector,+12 V / GND / VCC,Pitch and exact part number not specified
+J2,1,2-pin connector,LOAD+ / LOAD-,Pitch and exact part number not specified
+J3,1,2-pin connector,Signal / GROUND,Pitch and exact part number not specified
+J4,1,2-pin jumper/header,VCC / +12 V,Shunt used for supply selection; exact part number not specified

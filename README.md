@@ -30,17 +30,36 @@ The PCB was designed around the following manufacturer constraints:
 
 Because the fabrication process does not provide plated through holes, do not assume that ordinary vias or through-hole component pads are electrically connected between copper layers. Provide the required soldered connections manually during assembly.
 
-## Main Components
+## Components and Bill of Materials
 
-| Component | Function |
-|---|---|
-| IRFZ44N | N-channel power MOSFET |
-| TLP250 | Optically isolated MOSFET gate driver |
-| Gate resistors | Control gate charging and discharging |
-| Gate protection components | Help protect the MOSFET gate |
-| Power and decoupling capacitors | Support the driver supply |
+The component values below are transcribed from the project schematic. The full reference-designator list is available in [BOM.csv](BOM.csv).
 
-Refer to the schematic and BOM in the repository for the complete component values and part numbers.
+| Ref. | Component | Value / Part |
+|---|---|---|
+| Q1 | N-channel MOSFET | IRFZ44N |
+| U1 | Optocoupler gate driver | TLP250 |
+| D1 | Signal diode | 1N4148W |
+| D2, D4 | Indicator LEDs | LED; color/part number not specified |
+| D3 | TVS protection diode | TVS; exact part number not specified |
+| D5 | Zener diode | MM1Z15 |
+| D6 | Schottky diode | SS56 |
+| R1 | Resistor | 390 Ω |
+| R2 | Resistor | 22 Ω |
+| R3 | Resistor | 10 kΩ |
+| R4 | Resistor | 1 kΩ |
+| R5 | Resistor | 2.2 kΩ |
+| C1 | Decoupling capacitor | 100 nF |
+| C2 | Decoupling capacitor | 10 µF |
+| J1 | 3-pin connector | +12 V, GND, VCC |
+| J2 | 2-pin connector | LOAD+ and LOAD− |
+| J3 | 2-pin connector | Signal and ground |
+| J4 | 2-pin jumper/header | VCC / +12 V selection |
+
+**BOM notes:**
+- D3 is labelled only as a TVS in the schematic; its exact voltage, package, and manufacturer part number are not specified.
+- D2 and D4 are shown as LEDs; their colors and exact part numbers are not specified.
+- Connector footprints, pitches, and manufacturer part numbers are not specified in the schematic image.
+- Confirm these unspecified details against the KiCad project and the physical PCB before ordering parts.
 
 ## Operating Notes and Safety
 
@@ -55,13 +74,10 @@ Refer to the schematic and BOM in the repository for the complete component valu
 
 ## Repository Contents
 
-The repository contains the project design files. Add the following as they become available:
-
-- KiCad schematic and PCB source files
-- Gerber and drill files used for fabrication
-- Bill of Materials (BOM)
-- PCB renders and photographs of the assembled board
-- Test setup and measured results
+- Schematic and PCB design images
+- Gerber fabrication archive
+- [Bill of Materials](BOM.csv)
+- [MIT License](LICENSE)
 
 ## License
 
