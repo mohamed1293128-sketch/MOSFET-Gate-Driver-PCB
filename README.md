@@ -44,6 +44,30 @@ Because the fabrication process does not provide plated through holes, do not as
 
 ![3D render of the MOSFET gate driver PCB](3D.png)
 
+## Power Selection Jumper (J4)
+
+J4 is a 2-pin shunt jumper that selects whether the board's **VCC** rail is connected directly to the **+12 V** rail.
+
+- **Jumper installed:** J4 bridges VCC and +12 V, so VCC receives the +12 V supply.
+- **Jumper removed:** VCC and +12 V remain disconnected at J4 and can be supplied separately.
+
+Only install the shunt when connecting VCC directly to the +12 V rail is intended. Check the required voltage and polarity of every circuit connected to VCC before fitting the jumper. Do not connect a separate VCC supply while the jumper is installed, because that would tie the two supplies together.
+
+## Diode Functions
+
+The diode roles below are identified from the schematic topology and component labels:
+
+| Ref. | Part | Function |
+|---|---|---|
+| D1 | 1N4148W | Connected in parallel with the 22 Ω gate resistor R2. It provides a direction-dependent bypass path, giving the MOSFET gate different effective charge and discharge paths. |
+| D2 | Indicator LED | Signal indicator. It lights according to the applied Signal input polarity/state; R4 limits its current. |
+| D3 | TVS diode | Connected across the supply rails as a transient-voltage suppressor, intended to clamp supply spikes. Its exact model and clamp voltage are not specified. |
+| D4 | Indicator LED | +12 V power indicator; R5 limits LED current. |
+| D5 | MM1Z15 Zener | Gate-to-source voltage clamp intended to protect the MOSFET gate from excessive (V_{GS}). |
+| D6 | SS56 Schottky | Connected across LOAD+ and LOAD− as a flyback/freewheel path for inductive loads, helping limit the voltage generated when the MOSFET switches off. Correct polarity is essential. |
+
+The diode protection functions depend on correct component orientation and ratings. Verify the actual PCB polarity and the TVS selection before applying power. A flyback diode is suitable only when its current and voltage ratings match the load and switching conditions.
+
 ## Components and Bill of Materials
 
 The component values below are transcribed from the project schematic. Package information is included where supplied; see [BOM.csv](BOM.csv) for the full reference-designator list.
