@@ -11,7 +11,7 @@ A custom two-layer MOSFET gate-driver PCB built around the **IRFZ44N N-channel M
 - Designed for a 12 V DC power system
 - PWM-compatible MOSFET switching
 - Two-layer PCB
-- Fabrication-compatible with **non-plated through holes (NPTH) only**
+- Fabrication-compatible with **non-plated through holes (NPTH) **
 
 ## PCB Fabrication Constraints
 
@@ -26,7 +26,7 @@ The PCB was designed around the following manufacturer constraints:
 | Via diameter | 1.4 mm |
 | Via drill diameter | 0.6 mm |
 
-**Optocoupler assembly exception:** Optocoupler pin 8 must be soldered from both the top and bottom sides as required by this board's assembly. Inspect this joint carefully after soldering.
+**Optocoupler assembly exception:** Optocoupler pin 8 must be soldered from both the top and bottom sides as required by this board's assembly for NPTH. Inspect this joint carefully after soldering.
 
 Because the fabrication process does not provide plated through holes, do not assume that ordinary vias or through-hole component pads are electrically connected between copper layers. Provide the required soldered connections manually during assembly.
 
@@ -61,7 +61,7 @@ The diode roles below are identified from the schematic topology and component l
 |---|---|---|
 | D1 | 1N4148W | Connected in parallel with the 22 Ω gate resistor R2. It provides a direction-dependent bypass path, giving the MOSFET gate different effective charge and discharge paths. |
 | D2 | Indicator LED | Signal indicator. It lights according to the applied Signal input polarity/state; R4 limits its current. |
-| D3 | TVS diode | Connected across the supply rails as a transient-voltage suppressor, intended to clamp supply spikes. Its exact model and clamp voltage are not specified. |
+| D3 | TVS diode | Connected across the supply rails as a transient-voltage suppressor, intended to clamp supply spikes. |
 | D4 | Indicator LED | +12 V power indicator; R5 limits LED current. |
 | D5 | MM1Z15 Zener | Gate-to-source voltage clamp intended to protect the MOSFET gate from excessive (V_{GS}). |
 | D6 | SS56 Schottky | Connected across LOAD+ and LOAD− as a flyback/freewheel path for inductive loads, helping limit the voltage generated when the MOSFET switches off. Correct polarity is essential. |
@@ -76,24 +76,22 @@ The component values below are transcribed from the project schematic. Package i
 |---|---|---|---|
 | Q1 | N-channel MOSFET | IRFZ44N | TO-220 |
 | U1 | Optocoupler gate driver | TLP250 | DIP-8 |
-| D1 | Signal diode | 1N4148W | SMD; exact footprint to verify |
-| D2, D4 | Indicator LEDs | LED; color/part number not specified | SMD; footprint to verify |
-| D3 | TVS protection diode | TVS; exact part number not specified | SMD; footprint to verify |
-| D5 | Zener diode | MM1Z15 | SMD; exact footprint to verify |
-| D6 | Schottky diode | SS56 | SMD; exact footprint to verify |
+| D1 | Signal diode | 1N4148W | SMD; SOD-123 |
+| D2, D4 | Indicator LEDs | SMD; 0805 SMD  |
+| D3 | TVS protection diode | TVS; THT:DO-15 P10.16mm Horizontal |
+| D5 | Zener diode | MM1Z15 | SMD; SOD-123 |
+| D6 | Schottky diode | SS56 | SMD; SMA |
 | R1 | Resistor | 390 Ω | 0805 SMD |
 | R2 | Resistor | 22 Ω | 0805 SMD |
 | R3 | Resistor | 10 kΩ | 0805 SMD |
 | R4 | Resistor | 1 kΩ | 0805 SMD |
 | R5 | Resistor | 2.2 kΩ | 0805 SMD |
 | C1 | Decoupling capacitor | 100 nF | 0805 SMD |
-| C2 | Polarized capacitor | 10 µF | Approx. 12 × 12.5 mm; confirm exact footprint |
+| C2 | Polarized capacitor | 10 µF | D10xL10.2mm; |
 
 **BOM notes:**
-- The 0805 package designation is recorded for R1–R5 and C1.
-- C2 is believed to be approximately 12 × 12.5 mm; verify its exact footprint and lead spacing against the physical part or KiCad footprint before ordering.
-- D3 is labelled only as a TVS in the schematic; its exact voltage, package, and manufacturer part number are not specified.
-- D2 and D4 are shown as LEDs; their colors and exact part numbers are not specified.
+- The 0805 package designation is recorded for R1–R5, D2, D4 and C1.
+- D3 is ESD Suppressors / TVS Diodes 600W 18V Uni-directional P6KE18A-E3/73.
 - Diode package details and connector pitches should be verified against the KiCad project and physical PCB before ordering parts.
 
 ## Operating Notes and Safety
