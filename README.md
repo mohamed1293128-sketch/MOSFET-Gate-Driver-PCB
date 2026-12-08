@@ -108,6 +108,7 @@ The component values below are transcribed from the project schematic. Package i
 ## Repository Contents
 
 - Schematic and PCB design images
+- [Editable KiCad project files](Power2_1.zip)
 - Gerber fabrication archive
 - [Bill of Materials](BOM.csv)
 - [MIT License](LICENSE)
