@@ -32,34 +32,31 @@ Because the fabrication process does not provide plated through holes, do not as
 
 ## Components and Bill of Materials
 
-The component values below are transcribed from the project schematic. The full reference-designator list is available in [BOM.csv](BOM.csv).
+The component values below are transcribed from the project schematic. Package information is included where supplied; see [BOM.csv](BOM.csv) for the full reference-designator list.
 
-| Ref. | Component | Value / Part |
-|---|---|---|
-| Q1 | N-channel MOSFET | IRFZ44N |
-| U1 | Optocoupler gate driver | TLP250 |
-| D1 | Signal diode | 1N4148W |
-| D2, D4 | Indicator LEDs | LED; color/part number not specified |
-| D3 | TVS protection diode | TVS; exact part number not specified |
-| D5 | Zener diode | MM1Z15 |
-| D6 | Schottky diode | SS56 |
-| R1 | Resistor | 390 Ω |
-| R2 | Resistor | 22 Ω |
-| R3 | Resistor | 10 kΩ |
-| R4 | Resistor | 1 kΩ |
-| R5 | Resistor | 2.2 kΩ |
-| C1 | Decoupling capacitor | 100 nF |
-| C2 | Decoupling capacitor | 10 µF |
-| J1 | 3-pin connector | +12 V, GND, VCC |
-| J2 | 2-pin connector | LOAD+ and LOAD− |
-| J3 | 2-pin connector | Signal and ground |
-| J4 | 2-pin jumper/header | VCC / +12 V selection |
+| Ref. | Component | Value / Part | Package / Size |
+|---|---|---|---|
+| Q1 | N-channel MOSFET | IRFZ44N | TO-220 |
+| U1 | Optocoupler gate driver | TLP250 | DIP-8 |
+| D1 | Signal diode | 1N4148W | SMD; exact footprint to verify |
+| D2, D4 | Indicator LEDs | LED; color/part number not specified | SMD; footprint to verify |
+| D3 | TVS protection diode | TVS; exact part number not specified | SMD; footprint to verify |
+| D5 | Zener diode | MM1Z15 | SMD; exact footprint to verify |
+| D6 | Schottky diode | SS56 | SMD; exact footprint to verify |
+| R1 | Resistor | 390 Ω | 0805 SMD |
+| R2 | Resistor | 22 Ω | 0805 SMD |
+| R3 | Resistor | 10 kΩ | 0805 SMD |
+| R4 | Resistor | 1 kΩ | 0805 SMD |
+| R5 | Resistor | 2.2 kΩ | 0805 SMD |
+| C1 | Decoupling capacitor | 100 nF | 0805 SMD |
+| C2 | Polarized capacitor | 10 µF | Approx. 12 × 12.5 mm; confirm exact footprint |
 
 **BOM notes:**
+- The 0805 package designation is recorded for R1–R5 and C1.
+- C2 is believed to be approximately 12 × 12.5 mm; verify its exact footprint and lead spacing against the physical part or KiCad footprint before ordering.
 - D3 is labelled only as a TVS in the schematic; its exact voltage, package, and manufacturer part number are not specified.
 - D2 and D4 are shown as LEDs; their colors and exact part numbers are not specified.
-- Connector footprints, pitches, and manufacturer part numbers are not specified in the schematic image.
-- Confirm these unspecified details against the KiCad project and the physical PCB before ordering parts.
+- Diode package details and connector pitches should be verified against the KiCad project and physical PCB before ordering parts.
 
 ## Operating Notes and Safety
 
