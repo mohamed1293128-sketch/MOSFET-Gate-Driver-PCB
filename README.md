@@ -30,6 +30,20 @@ The PCB was designed around the following manufacturer constraints:
 
 Because the fabrication process does not provide plated through holes, do not assume that ordinary vias or through-hole component pads are electrically connected between copper layers. Provide the required soldered connections manually during assembly.
 
+## Design Images
+
+### Schematic
+
+![MOSFET gate driver schematic](Sch.png)
+
+### PCB Layout
+
+![PCB layout](Layout.jpeg)
+
+### 3D PCB Render
+
+![3D render of the MOSFET gate driver PCB](3D.png)
+
 ## Components and Bill of Materials
 
 The component values below are transcribed from the project schematic. Package information is included where supplied; see [BOM.csv](BOM.csv) for the full reference-designator list.
